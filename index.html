@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Biblioteca de Videos</title>
+
+    <link rel="stylesheet" href="estilos.css" />
+
+    <link rel="manifest" href="./manifest.json" />
+
+    <link rel="apple-touch-icon" href="./iconos/apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#183153" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <meta name="apple-mobile-web-app-title" content="Videos" />
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>Biblioteca de Videos</h1>
+      <p>Seleccioná una categoría</p>
+    </header>
+
+    <main>
+      <section id="categorias" class="categorias">
+        <button onclick="mostrarCategoria(0)">Básico</button>
+        <button onclick="mostrarCategoria(1)">Intermedio</button>
+        <button onclick="mostrarCategoria(2)">Avanzado</button>
+      </section>
+
+      <section id="listado">
+        <p>Seleccioná una categoría para ver los videos.</p>
+      </section>
+
+      <section id="reproductor" class="reproductor">
+        <h2 id="tituloVideo"></h2>
+
+        <div class="video-contenedor">
+          <iframe
+            id="videoFrame"
+            src=""
+            allow="autoplay; fullscreen"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js">
+            if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function() {
+          navigator.serviceWorker.register("./service-worker.js")
+            .catch(function(error) {
+              console.log("Error al registrar PWA:", error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
