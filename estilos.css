@@ -1,3 +1,17 @@
+/* ========================================
+   BIBLIOTECA DE VIDEOS - WATERPOLO
+   ======================================== */
+
+:root {
+  --azul-fondo: #061e30;
+  --azul-principal: #082f49;
+  --azul-secundario: #104967;
+  --turquesa: #35c6dd;
+  --turquesa-claro: #75e3ef;
+  --blanco: #f4fbff;
+  --gris: #b5cbd6;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,157 +19,437 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f4f7;
-  color: #222;
+  background: var(--azul-fondo);
+  color: var(--blanco);
+  min-height: 100vh;
 }
 
-header {
-  background: #183153;
-  color: white;
+/* ENCABEZADO */
+
+.encabezado {
+  background:
+    radial-gradient(ellipse at 50% 120%, #12516d 0%, transparent 65%),
+    linear-gradient(135deg, #061e30, #0b3c57);
+  padding: 38px 15px 25px;
   text-align: center;
-  padding: 25px 15px;
+  border-bottom: 3px solid var(--turquesa);
 }
 
-header h1 {
-  margin: 0 0 8px;
+.identidad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 900px;
+  margin: auto;
 }
 
-header p {
+.logo-waterpolo {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(53, 198, 221, 0.1);
+  border: 2px solid rgba(53, 198, 221, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(53, 198, 221, 0.15);
+}
+
+.logo-waterpolo svg {
+  width: 90%;
+  height: 90%;
+}
+
+.titulo-principal {
+  text-align: left;
+}
+
+.titulo-principal h1 {
   margin: 0;
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: 1px;
 }
+
+.titulo-principal h2 {
+  color: var(--turquesa);
+  font-size: clamp(24px, 4vw, 40px);
+  letter-spacing: 7px;
+  margin: 5px 0 8px;
+}
+
+.titulo-principal p {
+  margin: 0;
+  color: var(--gris);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* DETALLE ACUÁTICO */
+
+.separador-acuatico {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 28px;
+}
+
+.separador-acuatico span {
+  width: 35px;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--turquesa);
+}
+
+.separador-acuatico span:nth-child(2) {
+  width: 65px;
+  background: var(--turquesa-claro);
+}
+
+/* CONTENIDO */
 
 main {
   width: 94%;
   max-width: 950px;
-  margin: 25px auto;
+  margin: 35px auto;
 }
+
+.presentacion {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.presentacion h2 {
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.presentacion p {
+  color: var(--gris);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* CATEGORÍAS */
 
 .categorias {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
   justify-content: center;
 }
 
 button {
-  padding: 14px 22px;
   border: 0;
-  border-radius: 7px;
-  background: #2764a5;
-  color: white;
-  font-size: 16px;
+  border-radius: 8px;
   cursor: pointer;
+  font-family: inherit;
 }
 
-button:active {
-  background: #183153;
+.categorias button {
+  flex: 1;
+  min-width: 160px;
+  max-width: 260px;
+  min-height: 76px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #104967, #0b354e);
+  color: white;
+  border: 1px solid rgba(53, 198, 221, 0.35);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
 }
+
+.categorias button:hover {
+  background: linear-gradient(135deg, #16718d, #10516d);
+  border-color: var(--turquesa);
+  transform: translateY(-3px);
+}
+
+.categorias button:active {
+  transform: scale(0.98);
+}
+
+.numero-categoria {
+  color: var(--turquesa);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* LISTADO DE VIDEOS */
 
 #listado {
-  margin-top: 25px;
-}
-
-.video-item {
-  background: white;
-  padding: 15px;
-  margin-bottom: 10px;
-  border-radius: 7px;
-  cursor: pointer;
-  border: 1px solid #ddd;
-}
-
-.video-item:hover {
-  background: #e8eef6;
-}
-
-.reproductor {
-  display: none;
   margin-top: 30px;
 }
 
-.video-contenedor {
-  position: relative;
-  width: 100%;
-  padding-top: 56.25%;
-  background: black;
+#listado > p {
+  text-align: center;
+  color: var(--gris);
+  padding: 20px;
 }
 
-.video-contenedor iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
+#listado h2 {
+  color: var(--turquesa);
+  font-size: 20px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(53, 198, 221, 0.35);
+  padding-bottom: 12px;
+}
+
+.video-item {
+  background: #0c344c;
+  padding: 17px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(53, 198, 221, 0.18);
+  color: var(--blanco);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.video-item::before {
+  content: "▶";
+  color: var(--turquesa);
+  margin-right: 12px;
+  font-size: 12px;
+}
+
+.video-item:hover {
+  background: #14516c;
+  border-color: var(--turquesa);
+  transform: translateX(3px);
+}
+
+/* PIE DE PÁGINA */
+
+.pie {
+  text-align: center;
+  padding: 22px 10px;
+  color: #789aaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   REPRODUCTOR
+   ======================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 12, 22, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.player-panel {
+  width: min(1100px, 96vw);
+  background: #071d2b;
+  color: white;
+  border: 1px solid rgba(53, 198, 221, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(53, 198, 221, 0.25);
+}
+
+.player-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cerrar {
+  font-size: 22px;
+  background: transparent;
+  color: white;
+  padding: 5px 10px;
+}
+
+.cerrar:hover {
+  color: var(--turquesa);
+}
+
+.video-area {
+  position: relative;
+  background: #000;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+video {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: contain;
+  background: #000;
 }
 
+.custom-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  min-height: 44px;
+  max-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  color: white;
+  background: rgba(0, 20, 32, 0.85);
+  font-size: 13px;
+}
+
+.custom-controls button {
+  background: transparent;
+  color: white;
+  font-size: 17px;
+  padding: 5px 8px;
+}
+
+.custom-controls button:hover {
+  color: var(--turquesa);
+}
+
+.custom-controls input[type="range"] {
+  min-width: 0;
+  accent-color: var(--turquesa);
+}
+
+#progreso {
+  flex: 1;
+}
+
+#volumen {
+  width: 75px;
+}
+
+.aviso {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--gris);
+  font-size: 12px;
+}
+
+/* PANTALLA COMPLETA */
+
+.player-panel:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-panel:fullscreen .video-area {
+  flex: 1;
+  aspect-ratio: auto;
+}
+
+.player-panel:fullscreen video {
+  height: 100%;
+}
+
+/* ========================================
+   CELULARES
+   ======================================== */
+
 @media (max-width: 600px) {
+  .encabezado {
+    padding: 28px 12px 20px;
+  }
+
+  .identidad {
+    gap: 13px;
+  }
+
+  .logo-waterpolo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .titulo-principal {
+    text-align: left;
+  }
+
+  .titulo-principal h1 {
+    font-size: 19px;
+  }
+
+  .titulo-principal h2 {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+
+  .titulo-principal p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  main {
+    margin: 25px auto;
+  }
+
+  .presentacion h2 {
+    font-size: 15px;
+  }
+
   .categorias {
     flex-direction: column;
   }
 
-  button {
+  .categorias button {
     width: 100%;
+    max-width: none;
+    min-height: 62px;
   }
-}
 
-/* Reproductor a pantalla completa */
+  .custom-controls {
+    gap: 5px;
+    padding: 5px;
+    font-size: 11px;
+    min-height: 40px;
+  }
 
-.reproductor:fullscreen {
-  display: block !important;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background: #000;
-  opacity: 1;
-}
+  #volumen {
+    width: 45px;
+  }
 
-.reproductor:fullscreen h2 {
-  display: none;
-}
+  .player-header h2 {
+    font-size: 14px;
+  }
 
-.reproductor:fullscreen .video-contenedor {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  background: #000;
-  opacity: 1;
-}
-
-.reproductor:fullscreen iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  opacity: 1;
-}
-
-/* Compatibilidad con Safari */
-.reproductor:-webkit-full-screen {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background: #000;
-  opacity: 1;
-}
-
-.reproductor:-webkit-full-screen .video-contenedor {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-}
-
-.reproductor:-webkit-full-screen iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  opacity: 1;
+  .video-item {
+    padding: 15px;
+  }
 }

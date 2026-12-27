@@ -3,68 +3,141 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Biblioteca de Videos</title>
-
+    <meta name="theme-color" content="#062B43" />
+    <title>Biblioteca de Videos | Waterpolo</title>
     <link rel="stylesheet" href="estilos.css" />
-
-    <link rel="manifest" href="./manifest.json" />
-
-    <link rel="apple-touch-icon" href="./iconos/apple-touch-icon.png" />
-
-    <meta name="theme-color" content="#183153" />
-
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-
-    <meta name="apple-mobile-web-app-title" content="Videos" />
-
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
   </head>
 
   <body>
-    <header>
-      <h1>Biblioteca de Videos</h1>
-      <p>Seleccioná una categoría</p>
+    <header class="encabezado">
+      <div class="identidad">
+        <div class="logo-waterpolo">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="50"
+              cy="50"
+              r="39"
+              fill="#F5FAFC"
+              stroke="#35C6DD"
+              stroke-width="5"
+            />
+            <path
+              d="M24 25 Q50 45 76 25"
+              fill="none"
+              stroke="#087D9B"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M18 43 Q50 65 82 43"
+              fill="none"
+              stroke="#087D9B"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M25 68 Q50 82 75 68"
+              fill="none"
+              stroke="#087D9B"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M50 12 Q37 50 50 88"
+              fill="none"
+              stroke="#087D9B"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="titulo-principal">
+          <h1>BIBLIOTECA DE VIDEOS</h1>
+          <h2>WATERPOLO</h2>
+          <p>ENTRENAMIENTO · TÉCNICA · JUEGO</p>
+        </div>
+      </div>
+
+      <div class="separador-acuatico">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </header>
 
     <main>
-      <section id="categorias" class="categorias">
-        <button onclick="mostrarCategoria(0)">Básico</button>
-        <button onclick="mostrarCategoria(1)">Intermedio</button>
-        <button onclick="mostrarCategoria(2)">Avanzado</button>
+      <section class="presentacion">
+        <h2>FORMACIÓN Y ENTRENAMIENTO</h2>
+        <p>Seleccioná una categoría para explorar los videos.</p>
       </section>
 
-      <section id="listado">
+      <nav class="categorias">
+        <button onclick="mostrarCategoria(0)">
+          <span class="numero-categoria">01</span>
+          <span>BÁSICO</span>
+        </button>
+
+        <button onclick="mostrarCategoria(1)">
+          <span class="numero-categoria">02</span>
+          <span>INTERMEDIO</span>
+        </button>
+
+        <button onclick="mostrarCategoria(2)">
+          <span class="numero-categoria">03</span>
+          <span>AVANZADO</span>
+        </button>
+      </nav>
+
+      <section id="listado" aria-live="polite">
         <p>Seleccioná una categoría para ver los videos.</p>
-      </section>
-
-      <section id="reproductor" class="reproductor">
-        <h2 id="tituloVideo"></h2>
-
-        <div class="video-contenedor">
-          <iframe
-            id="videoFrame"
-            src=""
-            allow="autoplay; fullscreen"
-            allowfullscreen
-          >
-          </iframe>
-        </div>
       </section>
     </main>
 
-    <script src="app.js">
-            if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function() {
-          navigator.serviceWorker.register("./service-worker.js")
-            .catch(function(error) {
-              console.log("Error al registrar PWA:", error);
-            });
-        });
-      }
-    </script>
+    <footer class="pie">
+      <p>WATERPOLO · BIBLIOTECA AUDIOVISUAL</p>
+    </footer>
+
+    <div id="reproductor" class="modal" hidden>
+      <div class="player-panel">
+        <div class="player-header">
+          <h2 id="tituloVideo">Video</h2>
+          <button
+            class="cerrar"
+            onclick="cerrarReproductor()"
+            aria-label="Cerrar video"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="video-area">
+          <video id="video" controls playsinline preload="metadata"></video>
+
+          <div class="custom-controls" id="customControls">
+            <button id="playPause" aria-label="Reproducir o pausar">▶</button>
+            <span id="tiempoActual">0:00</span>
+            <input id="progreso" type="range" min="0" max="1000" value="0" />
+            <span id="duracion">0:00</span>
+            <button id="mute" aria-label="Silenciar">🔊</button>
+            <input
+              id="volumen"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="1"
+            />
+            <button id="pantallaCompleta" aria-label="Pantalla completa">
+              ⛶
+            </button>
+          </div>
+        </div>
+
+        <p class="aviso" id="aviso"></p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
   </body>
 </html>
